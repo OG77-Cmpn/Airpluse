@@ -16,7 +16,7 @@ export const Route = createFileRoute("/dashboard")({
       { name: "description", content: "Check real-time air quality index for any city. View AQI trends, pollutant levels, and get health advice." },
     ],
   }),
-  validateSearch: (search: Record<string, unknown>) => ({
+  validateSearch: (search: Record<string, unknown>): { lat?: number; lon?: number; city?: string } => ({
     lat: search.lat ? Number(search.lat) : undefined,
     lon: search.lon ? Number(search.lon) : undefined,
     city: search.city ? String(search.city) : undefined,
