@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Wind, Mail, Phone, MapPin } from "lucide-react";
 
+const CURRENT_YEAR = 2026;
+
 export function Footer() {
   return (
     <footer className="border-t border-border bg-card">
@@ -26,14 +28,14 @@ export function Footer() {
           <div>
             <h3 className="font-semibold text-foreground mb-3">Contact</h3>
             <div className="flex flex-col gap-2 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2"><Phone className="h-4 w-4" /> +91 98765 43210</div>
-              <div className="flex items-center gap-2"><Mail className="h-4 w-4" /> support@airpluse.in</div>
-              <div className="flex items-center gap-2"><MapPin className="h-4 w-4" /> India</div>
+              <div className="flex items-center gap-2"><Phone className="h-4 w-4" />{" +91 98765 43210"}</div>
+              <div className="flex items-center gap-2"><Mail className="h-4 w-4" />{" support@airpluse.in"}</div>
+              <div className="flex items-center gap-2"><MapPin className="h-4 w-4" />{" India"}</div>
             </div>
           </div>
         </div>
         <div className="mt-8 border-t border-border pt-6 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} AirPluse. All rights reserved.
+          &copy; {CURRENT_YEAR} AirPluse. All rights reserved.
         </div>
       </div>
     </footer>
