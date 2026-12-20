@@ -1,8 +1,22 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Toaster } from "@/components/ui/sonner";
+import { AuthProvider } from "@/lib/auth";
+import { I18nProvider } from "@/lib/i18n";
 import appCss from "../styles.css?url";
 import indexCss from "../../index.css?url";
+
+function AppProviders({ children }: { children: React.ReactNode }) {
+  return (
+    <AuthProvider>
+      <I18nProvider>
+        {children}
+        <Toaster />
+      </I18nProvider>
+    </AuthProvider>
+  );
+}
 
 function NotFoundComponent() {
   return (
@@ -45,11 +59,15 @@ export const Route = createRootRoute({
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: () => (
-    <>
-      <Header />
-      <NotFoundComponent />
-      <Footer />
-    </>
+    <AppProviders>
+      <div className="flex min-h-screen flex-col">
+        <Header />
+        <main className="flex-1">
+          <NotFoundComponent />
+        </main>
+        <Footer />
+      </div>
+    </AppProviders>
   ),
 });
 
@@ -69,12 +87,14 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <Header />
-      <main className="flex-1">
-        <Outlet />
-      </main>
-      <Footer />
-    </div>
+    <AppProviders>
+      <div className="flex min-h-screen flex-col">
+        <Header />
+        <main className="flex-1">
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
+    </AppProviders>
   );
 }
